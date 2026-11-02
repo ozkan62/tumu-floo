@@ -1,0 +1,15 @@
+---
+const charms = ['star','apple','rabbit','flower','bead','heart','star','apple','flower','rabbit'];
+const labels: Record<string,string> = {star:'bintang',apple:'apel',rabbit:'kelinci',flower:'bunga',bead:'manik',heart:'hati'};
+---
+<section class="charm-hero" aria-labelledby="hero-title">
+ <div class="hero-stage" data-charm-stage>
+  <h1 id="hero-title">TUMU <span>& FLOO</span></h1>
+  <div class="charm-layer">{charms.map((name,i)=><button class="charm" type="button" style={`--x:${8+(i%5)*19}%;--y:${i<5?50:76}%;--angle:${(i%3-1)*15}deg`} aria-label={`Lempar charm ${labels[name]} (ilustrasi)`} disabled><img src={`/images/charms/${name}.svg`} width="120" height="120" alt="" draggable="false" fetchpriority={i===0?'high':undefined}/></button>)}</div>
+  <div class="hero-tools" hidden><span>Drag & lempar charm</span><button type="button" data-motion-toggle aria-pressed="false">Jeda animasi</button></div>
+ </div>
+ <div class="hero-bottom"><p>Gelang, keychain, dan aksesori Tumu & Floo.</p><div class="hero-actions"><a class="button" href="/katalog/">Lihat koleksi</a><a class="button button-secondary" href="https://www.instagram.com/arkamaya.co/" target="_blank" rel="noopener noreferrer">Pesan via Instagram</a></div></div>
+</section>
+<div class="marquee" aria-label="HANDMADE SESUKA KAMU • CUSTOM • HADIAH"><div class="marquee-track" aria-hidden="true"><span>HANDMADE SESUKA KAMU • CUSTOM • HADIAH • </span><span>HANDMADE SESUKA KAMU • CUSTOM • HADIAH • </span></div><button type="button" data-marquee-toggle aria-pressed="false">Jeda teks berjalan</button></div>
+<p class="value-strip">100% handmade · bisa custom · cocok buat hadiah</p>
+<script src="../scripts/charm-hero.ts"></script>

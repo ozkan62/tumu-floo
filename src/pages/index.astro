@@ -3,16 +3,15 @@ import Layout from '../layouts/Layout.astro';
 import {categories,products} from '../data/products';
 import Photo from '../components/Photo.astro';
 import Location from '../components/Location.astro';
+import CharmHero from '../components/CharmHero.astro';
+const featured = products.filter(p=>p.slug!=='kalung');
 ---
 <Layout title="Aksesori handmade">
-<section class="hero">
- <div class="hero-heading"><h1>Handmade.<br/><em>Sesuka kamu.</em></h1><p>Gelang, keychain, dan aksesori Tumu & Floo.</p><a class="button" href="/katalog/">Lihat koleksi</a></div>
- <a class="paper hero-paper left-paper" href="/katalog/gelang/"><Photo name="gelang-buah" alt="Gelang dengan hiasan buah, bunga, dan bintang pada tali berwarna krem" width={736} height={832} priority/><span class="paper-caption">Bracelet</span></a>
- <a class="paper hero-paper right-paper" href="/katalog/keychain-apel/"><Photo name="keychain-apel" alt="Keychain dengan hiasan apel merah dan bintang hijau" width={736} height={1104} priority/><span class="paper-caption">Keychain</span></a>
-</section>
-<section class="featured wrap"><div class="section-top"><h2>Di dalam <em>koleksi.</em></h2><a class="text-link" href="/katalog/">Lihat semua</a></div><div class="featured-pair">{products.filter(p=>['bunga-handmade','keychain'].includes(p.slug)).map(p=><a class="featured-photo" href={`/katalog/${p.slug}/`}><Photo {...p.images[0]}/><h3>{p.name}</h3></a>)}</div></section>
-<section class="collection-section wrap"><h2>Cari berdasarkan kategori</h2><div class="category-ledger">{categories.map(cat=><a href={`/katalog/?kategori=${encodeURIComponent(cat)}`}><span>{cat}</span><span class="ledger-mark" aria-hidden="true">↗</span></a>)}</div></section>
-<section class="brand-strip"><h2>Tumu <em>&</em> Floo</h2><div><p>Aksesori handmade penuh warna untuk melengkapi gayamu, menemani keseharian, atau jadi hadiah kecil untuk orang tersayang.</p><a class="text-link" href="/tentang/">Tentang kami</a></div></section>
-<section class="journal-preview wrap"><div><h2>Journal</h2><div><p>Kenali koleksi handmade dan temukan inspirasi hadiah yang personal.</p><a class="text-link" href="/journal/tumu-floo-aksesori-handmade/">Baca artikel Tumu & Floo</a></div></div></section>
+<CharmHero/>
+<section class="featured wrap reveal"><div class="section-top"><h2>Di dalam koleksi.</h2><a class="text-link" href="/katalog/">Lihat semua</a></div><div class="featured-grid">{featured.map((p,i)=><article class="product-sticker" data-color={i%3}><a href={`/katalog/${p.slug}/`} class="product-visual" aria-label={`Lihat ${p.name}`}>{p.images.length?<Photo {...p.images[0]}/>:<div class="product-placeholder"><img src={`/images/charms/${p.slug==='charm'?'star':'bead'}.svg`} width="120" height="120" alt=""/><span>Foto belum tersedia</span></div>}</a><div class="sticker-caption"><h3><a href={`/katalog/${p.slug}/`}>{p.name}</a></h3><a class="order-link" href="https://www.instagram.com/arkamaya.co/" target="_blank" rel="noopener noreferrer" aria-label={`Pesan ${p.name} via Instagram`}>Pesan</a></div></article>)}</div></section>
+<section class="collection-section wrap reveal"><h2>Cari berdasarkan kategori</h2><div class="category-ledger">{categories.map((cat,i)=><a data-category={i} href={`/katalog/?kategori=${encodeURIComponent(cat)}`}>{cat}</a>)}</div></section>
+<section class="brand-strip reveal"><h2>Tumu & Floo</h2><div><p>Aksesori handmade penuh warna untuk melengkapi gayamu, menemani keseharian, atau jadi hadiah kecil untuk orang tersayang.</p><a class="text-link" href="/tentang/">Tentang kami</a></div></section>
+<section class="process-section wrap reveal" aria-labelledby="process-title"><div class="process-slot" role="img" aria-label="Placeholder foto tangan sedang merangkai aksesori"><span>Foto proses merangkai</span><span class="slot-outline" aria-hidden="true"></span></div><div><h2 id="process-title">Proses</h2><p>100% handmade · bisa custom · cocok buat hadiah</p><a class="text-link" href="https://www.instagram.com/arkamaya.co/" target="_blank" rel="noopener noreferrer">Lihat di Instagram</a></div></section>
+<section class="journal-preview wrap reveal"><div><h2>Journal</h2><div><p>Kenali koleksi handmade dan temukan inspirasi hadiah yang personal.</p><a class="text-link" href="/journal/tumu-floo-aksesori-handmade/">Baca artikel Tumu & Floo</a></div></div></section>
 <Location/>
 </Layout>
