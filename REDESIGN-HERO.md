@@ -8,6 +8,7 @@ Cobalt physics hero with 10 draggable/throwable SVG charm placeholders, keyboard
 ## Changed files
 - src/pages/index.astro
 - src/components/CharmHero.astro (new)
+- src/components/Photo.astro (responsive sizes for the product grid)
 - src/components/Location.astro
 - src/scripts/charm-hero.ts (new)
 - src/layouts/Layout.astro

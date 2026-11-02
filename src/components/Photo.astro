@@ -1,6 +1,6 @@
 ---
-interface Props { name:string; alt:string; width:number; height:number; priority?:boolean; }
-const {name,alt,width,height,priority=false}=Astro.props;
+interface Props { name:string; alt:string; width:number; height:number; priority?:boolean; sizes?:string; }
+const {name,alt,width,height,priority=false,sizes='(max-width:700px) 90vw, 45vw'}=Astro.props;
 const extension=name==='gelang-buah'?'avif':'webp';
 ---
-<img src={`/images/${name}-960.${extension}`} srcset={`/images/${name}-480.${extension} 480w, /images/${name}-960.${extension} ${Math.min(width,960)}w`} sizes="(max-width:700px) 90vw, 45vw" {alt} {width} {height} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async"/>
+<img src={`/images/${name}-960.${extension}`} srcset={`/images/${name}-480.${extension} 480w, /images/${name}-960.${extension} ${Math.min(width,960)}w`} {sizes} {alt} {width} {height} loading={priority?'eager':'lazy'} fetchpriority={priority?'high':'auto'} decoding="async"/>
