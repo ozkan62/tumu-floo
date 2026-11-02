@@ -9,11 +9,11 @@ Dials: ENERGY 2 / RHYTHM 3 / MOTION 3.
 - Powder gingham uses a supplied local image as a tactile layer behind the product.
 - Fraunces gives headlines a book-like character, Anton gives moving words enough mass to establish depth, and DM Sans keeps navigation and paragraphs familiar.
 - All three fonts are self-hosted with OFL license files; there is no dependency on an external font request.
-- A real apple keychain photograph is framed as a paper print because a transparent cutout has not been supplied.
+- The real apple keychain photograph is now a transparent cutout, prepared with the built-in ImageGen editor. The hero print frame and caption have been removed at the user's request.
 - The print moves from the introduction to the center, then left, keeping it recognizable while the typography passes behind it.
 - Curved translation, perspective rotation and dwell intervals adapt Driftlab's pacing without copying its WebGL, jellyfish, video, remote assets or sound.
 - Desktop uses four words across 340svh; mobile uses two across 260svh and places the introduction above the photo.
-- Motion is entirely a deterministic function of scroll position, so reverse scrolling restores the same composition and no perpetual animation loop is needed.
+- Outer position follows deterministic scroll mapping; a nested CSS pendulum adds gentle idle sway and vertical movement around the hook, without a JavaScript animation loop. It pauses offscreen and stops in reduced-motion/static mode.
 - The collection releases into normal document scrolling; asymmetric photo sizes give the bouquet and smaller accessories different editorial weight.
 - Category numbers are list positions, not sales statistics. All six existing category destinations remain.
 - Only the four existing photographed products appear as homepage collection pieces.

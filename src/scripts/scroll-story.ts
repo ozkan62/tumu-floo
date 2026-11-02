@@ -14,6 +14,11 @@ if(track){
  const progress=track.querySelector<HTMLElement>('.scene-progress i')!;
  const label=track.querySelector<HTMLElement>('[data-scene-label]')!;
  const toggle=track.querySelector<HTMLButtonElement>('.story-motion')!;
+ let heroVisible=true;
+ const syncVisibility=()=>track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
+ const visibility=new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;syncVisibility();});
+ visibility.observe(view);
+ document.addEventListener('visibilitychange',syncVisibility);
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
  let manualStatic=false,raf=0;
  const showFallback=()=>{image.hidden=true;fallback.hidden=false;};

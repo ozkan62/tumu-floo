@@ -10,12 +10,12 @@
 - Existing local and remote histories differ. Source commits are published through the authenticated GitHub connector, with a new branch and no force push.
 
 ## Implementation
-Four connected scenes: introductory headline and real photo; moving condensed typography behind the photo; a gingham-backed brand reveal; collection title and natural release into the editorial photo collection.
+Four connected scenes: introductory headline and real product cutout; moving condensed typography behind the keychain; a gingham-backed brand reveal; collection title and natural release into the editorial photo collection. The hero has no white print frame or product caption.
 Desktop scroll track 340svh, mobile 260svh (minimum 1600px), with two moving words instead of four.
 CSS and small TypeScript modules only. No WebGL, GSAP, video, physics library, autoplay sound, or third-party media dependency.
-Motion maps directly to scroll position, supports reverse scrolling and runs requestAnimationFrame only after scroll/resize events.
+Outer motion maps directly to scroll position, supports reverse scrolling and runs requestAnimationFrame only after scroll/resize events. A nested CSS pendulum adds continuous gentle sway, vertical bob and slight perspective rotation. This idle motion pauses outside the viewport and stops in reduced-motion/static mode.
 A visible keyboard-operable reduced-motion control switches to a static composition. The system preference also activates static mode and hides the motion control.
-Failed image loads show a labeled fallback print; no-JavaScript renders a composed static hero with visible navigation.
+Failed image loads show a labeled fallback; no-JavaScript renders a composed static cutout hero with visible navigation.
 
 ## Content and routes
 Preserved actual working routes /katalog/, /katalog/[slug]/, /journal/, /journal/[id]/ and /tentang/.
@@ -90,7 +90,7 @@ node scripts/test-story.mjs
 - Craftsmanship PASS within recorded test scope: working routes, real imagery, two mobile words, 5 responsive widths, tested empty categories, simulated reduced preference and failed image. Native OS preference and physical phone checks remain stated limitations.
 
 ## Assets
-No new mandatory asset is needed to view the experiment. A high-resolution transparent cutout of the apple keychain would allow a future frameless hero; the current print is an honest temporary visual treatment of a real supplied photograph.
+The hero now uses transparent keychain-cutout-720.webp and keychain-cutout-1200.webp, prepared from the supplied product photograph with the built-in ImageGen editor. White background inside the hardware openings is also removed. See KEYCHAIN-CUTOUT.md for the edit prompt, asset metadata and revision checks.
 The Driftlab reference and its remote media were not copied into the deployable project.
 
 ## Preview publication

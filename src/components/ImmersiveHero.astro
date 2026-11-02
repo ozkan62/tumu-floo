@@ -1,6 +1,3 @@
----
-import Photo from './Photo.astro';
----
 <section class="story-track" data-scroll-story aria-labelledby="story-heading">
   <div class="story-view">
     <div class="story-intro">
@@ -16,9 +13,10 @@ import Photo from './Photo.astro';
     </div>
     <div class="fabric-swatch" aria-hidden="true"></div>
     <figure class="floating-product">
-      <Photo name="keychain-apel" alt="Keychain Tumu & Floo dengan hiasan apel merah, bintang hijau, dan pengait logam" width={736} height={1104} priority sizes="(max-width:700px) 56vw, 32vw"/>
-      <div class="photo-fallback" hidden>Keychain<br/>Tumu & Floo</div>
-      <figcaption>Keychain <span>Tumu & Floo</span></figcaption>
+      <div class="keychain-sway">
+        <img class="keychain-cutout" src="/images/keychain-cutout-1200.webp" srcset="/images/keychain-cutout-720.webp 255w, /images/keychain-cutout-1200.webp 424w" sizes="(max-width:700px) 112px, (max-height:800px) 164px, 226px" alt="Keychain apel merah dengan bintang hijau dan pengait logam" width="424" height="1200" loading="eager" fetchpriority="high" decoding="async"/>
+        <div class="photo-fallback" hidden>Foto belum tersedia</div>
+      </div>
     </figure>
     <div class="story-reveal">
       <p class="story-kicker">Tumu & Floo</p>

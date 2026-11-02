@@ -18,3 +18,13 @@ html{scroll-behavior:smooth;scroll-padding-top:105px}body{background:var(--paper
 @media(max-width:700px){.collection-heading h2 br{display:initial}}
 @media(max-width:700px){.ribbon-word{top:52%}}
 .editorial-collection{scroll-margin-top:0}.location-section{scroll-margin-top:0!important}footer a:focus-visible{outline-color:var(--paper)}
+.floating-product{padding:0;background:transparent;box-shadow:none;perspective:900px}
+.keychain-sway{height:min(64svh,640px);min-height:340px;transform-origin:50% 3%;transform-style:preserve-3d}
+.keychain-cutout{width:100%;height:100%;object-fit:contain;background:transparent;filter:drop-shadow(0 10px 9px #3144651a);user-select:none;-webkit-user-drag:none}
+.keychain-sway .photo-fallback{height:100%;background:transparent;border:1px dashed var(--navy);font:400 13px/1.5 var(--sans)}
+.story-active .keychain-sway{animation:keychain-drift 5.6s ease-in-out infinite}
+.story-offscreen .keychain-sway{animation-play-state:paused}
+.story-static .keychain-sway{animation:none;transform:none}
+@keyframes keychain-drift{0%,100%{transform:translate3d(0,5px,0) rotateZ(-4deg) rotateY(-9deg)}50%{transform:translate3d(6px,-12px,12px) rotateZ(4deg) rotateY(9deg)}}
+@media(max-width:700px){.keychain-sway{height:clamp(310px,84vw,360px);min-height:0}.story-active .keychain-sway{animation-duration:6.2s}}
+@media(prefers-reduced-motion:reduce){.keychain-sway{animation:none!important;transform:none!important}}
