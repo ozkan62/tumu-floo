@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import Photo from '../../components/Photo.astro';
 import {products,categories} from '../../data/products';
 ---
-<Layout title="Koleksi"><section class="page-heading wrap"><h1>Koleksi</h1><p>Foto contoh koleksi. Ketersediaan belum dikonfirmasi.</p></section>
+<Layout title="Koleksi"><section class="page-heading wrap"><h1>Koleksi</h1></section>
 <section class="wrap catalog"><div class="filters" role="group" aria-label="Filter kategori">{['Semua',...categories].map((category,i)=><button data-filter={category} aria-pressed={i===0?'true':'false'}>{category}</button>)}</div><p id="result-count" role="status" aria-live="polite">4 foto ditampilkan</p><div class="catalog-grid">{products.filter(p=>p.images.length).map(p=><article class="catalog-item" data-category={p.category}><a class="paper" href={`/katalog/${p.slug}/`}><Photo {...p.images[0]}/><div class="item-caption"><h2>{p.name}</h2></div><small>{p.category}</small></a></article>)}</div><div id="no-results" class="empty" hidden><h2>Foto belum tersedia.</h2><p>Pilih kategori lain atau “Semua” untuk melihat koleksi.</p></div><noscript><p>Semua foto ditampilkan. Aktifkan JavaScript untuk menggunakan filter.</p></noscript></section>
 <script>
 const buttons=document.querySelectorAll<HTMLButtonElement>('[data-filter]');
