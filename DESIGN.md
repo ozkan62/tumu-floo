@@ -1,37 +1,23 @@
-# Tumu & Floo direction
+# The Living Scrapbook
+Branch: experiment/immersive-editorial-b. Baseline: production main 210619ec721d3e6fad0c3117653c483f041cbf89 (local equivalent bf7f816).
+Reading this as: an editorial handmade boutique for young mobile visitors, with product-led paper photography and a scroll-controlled opening.
+Dials: ENERGY 2 / RHYTHM 3 / MOTION 3.
 
-## Logo and editorial integration
-
-The user-supplied flower establishes the mark: eight evenly rotated petals restore symmetry while preserving pink, red, cream and the smiling face. A compact logo/wordmark lockup anchors the left header at 42px mobile and 52px desktop. Instagram uses a recognizable camera glyph for the explicitly supplied profile, with a visible account label on mobile and in the footer. Long-form article measure is 760px with 1.85-1.9 line height; source highlight styling and research notes are excluded to support sustained reading. No date is fabricated. Existing ENERGY 2 / RHYTHM 3 / MOTION 1 direction remains.
-
-## Revision, 2 November 2026 (supersedes the original implementation below)
-
-User requests cleaner composition, less decorative prose, brighter pastels, and use of six supplied assets from D:/tumu and floo asset and priduj. ENERGY 2 / RHYTHM 3 / MOTION 1. Antislop remains applied during implementation as authorized in the brief.
-
-- Removed hero microcopy, corner notes, announcement, typography subtitles, numbered sections, ribbon and ornamental story copy. Blank space now separates photographs and hierarchy rather than carrying filler.
-- Pink #ffdce9 and blue #c2ddf2 lift the palette; cherry #ae284c supplies readable contrast and visual punch. Dark ink stays readable on pastel surfaces.
-- Four real supplied photographs replace all illustrative studies. Descriptive preview names come only from visible objects. No availability, material, price or measurements inferred.
-- Only photographed entries appear in the catalog. Categories without photos show an honest filtered empty state instead of oversized placeholder cards.
-- Photo hero, staggered two-photo feature, category index, and compact gingham introduction retain varied rhythms without excess words.
-- Supplied gingham is used in one brand section; the red/blue scrapbook reference was inspected but retained as a source asset only to avoid overloading the page.
-- Images have alt text, intrinsic dimensions, 480px/full-size WebP sources, eager hero loading and lazy lower-page loading. Originals are preserved. Text is never placed over product imagery.
-- Temporary wordmark remains replaceable; global theme remains light for the stationery brand direction.
-
-## Original direction (historical)
-
-Reading this as a handmade brand showcase for Indonesian accessory lovers, in a paper scrapbook visual language. ENERGY 3 / RHYTHM 3 / MOTION 1.
-
-The supplied brief directs antislop use throughout. This takes precedence over the skill's routine mode and design confirmation questions. No global preference is changed.
-
-Two compositions considered: a full-bleed crowded collage and a centered typographic book opening framed by angled paper studies. Selected the second for a strong focal point, generous breathing room, and a purposeful two-photo mobile spread.
-
-- Pink is the brand atmosphere; cream gives readable paper surfaces; blue gingham references craft stationery; cherry red anchors actions and expressive italics.
-- Fraunces offers warm, imperfect editorial forms; DM Sans keeps Indonesian body copy legible. System serif and sans fallbacks keep the page usable offline.
-- A temporary text wordmark is replaceable in Layout.astro. It is not an approved logo.
-- CSS bead studies express the category idea without passing off invented photography as client products. Each is explicitly labeled. There are no actual product records yet.
-- Rotated paper establishes a physical scrapbook hierarchy; small shadows only distinguish paper layers.
-- The category ledger, gingham brand letter, and journal spread use different compositions because browsing, introduction, and reading need different rhythms.
-- Arrows appear on browse rows to signal navigation, not on every call to action.
-- Paper straightens on hover to acknowledge interaction. The opening text has a short reveal; no looping motion or scroll dependencies.
-- Light paper is the fixed brand theme; a dark mode would contradict the supplied pastel stationery direction.
-- No stock photos, invented founder history, testimonials, pricing, inventory, or published articles.
+- Paper and blush are the reading surfaces because the brief calls for an open scrapbook rather than a bright sticker shop.
+- Navy provides legible copy across the supplied palette (5.52:1 or higher on the light surfaces).
+- Cherry marks editorial emphasis and the journal cover; paper on cherry measures 4.91:1.
+- Powder gingham uses a supplied local image as a tactile layer behind the product.
+- Fraunces gives headlines a book-like character, Anton gives moving words enough mass to establish depth, and DM Sans keeps navigation and paragraphs familiar.
+- All three fonts are self-hosted with OFL license files; there is no dependency on an external font request.
+- A real apple keychain photograph is framed as a paper print because a transparent cutout has not been supplied.
+- The print moves from the introduction to the center, then left, keeping it recognizable while the typography passes behind it.
+- Curved translation, perspective rotation and dwell intervals adapt Driftlab's pacing without copying its WebGL, jellyfish, video, remote assets or sound.
+- Desktop uses four words across 340svh; mobile uses two across 260svh and places the introduction above the photo.
+- Motion is entirely a deterministic function of scroll position, so reverse scrolling restores the same composition and no perpetual animation loop is needed.
+- The collection releases into normal document scrolling; asymmetric photo sizes give the bouquet and smaller accessories different editorial weight.
+- Category numbers are list positions, not sales statistics. All six existing category destinations remain.
+- Only the four existing photographed products appear as homepage collection pieces.
+- The journal preview links to the real existing article, without invented dates or authors.
+- Existing business description, location address, Instagram destination and Find Us link remain.
+- The fixed light palette follows the brief's physical paper direction; no theme toggle is added.
+- Focus rings change to paper on the navy footer. Native links/buttons, visible keyboard focus, no-JS navigation and reduced-motion fallback serve actual browsing needs.

@@ -1,0 +1,10 @@
+---
+import {products} from '../data/products';
+import Photo from './Photo.astro';
+const order=['bunga-handmade','gelang','keychain-apel','keychain'];
+const featured=order.map(slug=>products.find(p=>p.slug===slug)!);
+---
+<section class="editorial-collection wrap" id="koleksi" aria-labelledby="collection-title">
+ <div class="collection-heading"><p class="story-kicker">Koleksi Tumu & Floo</p><h2 id="collection-title">Di dalam<br/> koleksi.</h2><a class="text-link" href="/katalog/">Lihat semua koleksi</a></div>
+ <div class="editorial-grid">{featured.map((p,i)=><figure class={`collection-piece piece-${i+1}`}><a class="collection-image" href={`/katalog/${p.slug}/`} aria-label={`Lihat ${p.name}`}><Photo {...p.images[0]} sizes="(max-width:700px) 90vw, 50vw"/></a><figcaption><div><span class="piece-category">{p.category}</span><h3><a href={`/katalog/${p.slug}/`}>{p.name}</a></h3></div><a class="piece-link" href={`/katalog/${p.slug}/`} aria-label={`Detail ${p.name}`}>Lihat</a></figcaption></figure>)}</div>
+</section>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/editorial.css';
+import '../styles/immersive.css';
 import Instagram from '../components/Instagram.astro';
 interface Props { title: string; description?: string; }
 const {title, description = 'Kenali Tumu & Floo, aksesori handmade lucu dan kekinian. Lihat kategori koleksi dan catatan dari dunia handmade.'} = Astro.props;
@@ -9,6 +10,7 @@ const links = [['/','Beranda'],['/katalog/','Koleksi'],['/journal/','Journal'],[
 ---
 <!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#f4dce0"/><meta property="og:title" content={`${title} | Tumu & Floo`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><title>{title} | Tumu & Floo</title></head><body>
 <a class="skip" href="#main">Langsung ke isi</a>
+<noscript><style is:inline>.menu-toggle{display:none!important}.header nav{display:flex!important}</style></noscript>
 <header class="header"><a class="brand-lockup" href="/" aria-label="Tumu & Floo, beranda"><img src="/images/logo-tumu-floo.svg" width="52" height="52" alt=""/><span class="wordmark">tumu <span>&</span> floo</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Navigasi utama">{links.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}<Instagram/></nav></header>
 <main id="main"><slot/></main>
 <footer><a class="wordmark" href="/">tumu <span>&</span> floo</a><div class="footer-links"><a href="/katalog/">Koleksi</a><a href="/journal/">Journal</a><a href="/tentang/">Tentang kami</a><a href="/#lokasi">Lokasi</a><Instagram/></div><p class="footer-note">© {new Date().getFullYear()} Tumu & Floo</p></footer>
@@ -19,4 +21,5 @@ function closeMenu(){ toggle?.setAttribute('aria-expanded','false'); nav?.classL
 toggle?.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav?.classList.toggle('open',open);});
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape' && toggle?.getAttribute('aria-expanded')==='true'){closeMenu();toggle.focus();}});
 window.matchMedia('(min-width: 701px)').addEventListener('change',closeMenu);
+nav?.addEventListener('click',(event)=>{if((event.target as Element).closest('a'))closeMenu();});
 </script></body></html>
