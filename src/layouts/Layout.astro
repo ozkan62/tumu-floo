@@ -11,7 +11,7 @@ const links = [['/','Beranda'],['/katalog/','Koleksi'],['/journal/','Journal'],[
 <a class="skip" href="#main">Langsung ke isi</a>
 <header class="header"><a class="brand-lockup" href="/" aria-label="Tumu & Floo, beranda"><img src="/images/logo-tumu-floo.svg" width="52" height="52" alt=""/><span class="wordmark">tumu <span>&</span> floo</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Navigasi utama">{links.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}<Instagram/></nav></header>
 <main id="main"><slot/></main>
-<footer><a class="wordmark" href="/">tumu <span>&</span> floo</a><div class="footer-links"><a href="/katalog/">Koleksi</a><a href="/journal/">Journal</a><a href="/tentang/">Tentang kami</a><Instagram/></div><p class="footer-note">© {new Date().getFullYear()} Tumu & Floo</p></footer>
+<footer><a class="wordmark" href="/">tumu <span>&</span> floo</a><div class="footer-links"><a href="/katalog/">Koleksi</a><a href="/journal/">Journal</a><a href="/tentang/">Tentang kami</a><a href="/#lokasi">Lokasi</a><Instagram/></div><p class="footer-note">© {new Date().getFullYear()} Tumu & Floo</p></footer>
 <script>
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const nav = document.querySelector<HTMLElement>('#navigation');
