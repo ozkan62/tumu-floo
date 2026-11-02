@@ -44,6 +44,8 @@ Use a non-production branch for previews. Connect the repository with Vercel's G
 
 Never commit `.env*`, `.vercel/`, credential files, dependencies, caches or generated output. `.gitignore` and `.vercelignore` exclude these. Do not put API keys in client code. Google Fonts loads externally with system font fallbacks.
 
+Original camera JPEGs remain local and are excluded from Git and deployment. The bracelet uses responsive AVIF variants; other showcase photos use WebP. Keep both responsive variants when replacing a photo.
+
 ## Remaining content considerations
 
 Photo captions are descriptive preview labels, not confirmed inventory. Additional photos and verified details are needed for Charm, Aksesori Custom and Kalung. Final domain-specific canonical URLs and sitemap should be set once the production domain is approved.
