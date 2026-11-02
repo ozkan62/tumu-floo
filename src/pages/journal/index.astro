@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import {getCollection} from 'astro:content';
+const articles=(await getCollection('journal',({data})=>data.published)).sort((a,b)=>(b.data.date?.getTime()||0)-(a.data.date?.getTime()||0));
+---
+<Layout title="Journal"><section class="page-heading wrap"><p class="label">Catatan / Tumu & Floo</p><h1>Selembar <em>cerita.</em></h1><p>Dari dunia kecil handmade, untuk waktu senggangmu.</p></section><section class="wrap journal-list">{articles.length?articles.map(a=><article><a href={`/journal/${a.id}/`}>{a.data.cover&&<img {...a.data.cover} loading="lazy"/>}<h2>{a.data.title}</h2><p>{a.data.description}</p>{a.data.date&&<time datetime={a.data.date.toISOString()}>{a.data.date.toLocaleDateString('id-ID',{dateStyle:'long'})}</time>}</a></article>):<div class="empty journal-empty"><span class="handwritten">a blank page, for now</span><h2>Ceritanya sedang disiapkan.</h2><p>Belum ada artikel yang diterbitkan.<br/>Nanti, catatan Tumu & Floo akan tersimpan di sini.</p><a class="text-link" href="/katalog/">Sambil menunggu, lihat kategori koleksi</a></div>}</section></Layout>

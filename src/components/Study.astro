@@ -1,0 +1,9 @@
+---
+interface Props { kind: string; number?: string; }
+const { kind, number } = Astro.props;
+---
+<div class:list={['study', `study-${kind}`]} aria-hidden="true">
+  <span class="study-thread"></span>
+  <div class="beads">{Array.from({length:12}, (_,i) => <i style={`--i:${i}`}></i>)}</div>
+  <span class="study-tag">{number || 't & f'}</span>
+</div>

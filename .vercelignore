@@ -1,0 +1,15 @@
+.git/
+.vercel/
+.astro/
+.pnpm-store/
+node_modules/
+dist/
+.env
+.env.*
+*.pem
+*.key
+*.log
+work/
+tmp/
+public/images/*.jpeg
+public/images/gelang-buah-*.webp

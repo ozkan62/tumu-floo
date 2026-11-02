@@ -1,0 +1,8 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Photo from '../../components/Photo.astro';
+import {products} from '../../data/products';
+export function getStaticPaths(){return products.map(product=>({params:{slug:product.slug},props:{product}}));}
+const {product}=Astro.props;
+---
+<Layout title={product.name} description={product.description}><div class="wrap"><a class="back-link" href="/katalog/">Kembali ke koleksi</a><section class="product-detail"><div class="paper product-image">{product.images.length?product.images.map(image=><Photo {...image} priority/>):<div class="photo-empty">Foto belum tersedia</div>}</div><div><p class="label">{product.category}</p><h1>{product.name}</h1><p>{product.description}</p><p class="content-note">{product.images.length?'Foto contoh koleksi. Ketersediaan belum dikonfirmasi.':'Informasi lengkap akan ditambahkan setelah tersedia.'}</p></div></section><section class="related"><h2>Lihat juga</h2><div>{products.filter(p=>p.slug!==product.slug&&p.images.length).slice(0,3).map(p=><a class="text-link" href={`/katalog/${p.slug}/`}>{p.name}</a>)}</div></section></div></Layout>

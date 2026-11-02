@@ -1,0 +1,7 @@
+nodeLinker: hoisted
+storeDir: .pnpm-store
+packageImportMethod: copy
+verifyDepsBeforeRun: false
+allowBuilds:
+  esbuild: true
+  sharp: true
