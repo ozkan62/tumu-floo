@@ -1,4 +1,4 @@
-import {storyFrame} from './story-motion';
+import {dampProgress,storyFrame} from './story-motion';
 
 const track=document.querySelector<HTMLElement>('[data-scroll-story]');
 if(track){
@@ -14,31 +14,12 @@ if(track){
  const progress=track.querySelector<HTMLElement>('.scene-progress i')!;
  const label=track.querySelector<HTMLElement>('[data-scene-label]')!;
  const toggle=track.querySelector<HTMLButtonElement>('.story-motion')!;
- let heroVisible=true;
- const syncVisibility=()=>track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
- const visibility=new IntersectionObserver(([entry])=>{heroVisible=entry.isIntersecting;syncVisibility();});
- visibility.observe(view);
- document.addEventListener('visibilitychange',syncVisibility);
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
- let manualStatic=false,raf=0;
- const showFallback=()=>{image.hidden=true;fallback.hidden=false;};
- image.addEventListener('error',showFallback);
- if(image.complete && !image.naturalWidth)showFallback();
- const render=()=>{
-  raf=0;
-  const staticMode=media.matches||manualStatic;
-  toggle.hidden=media.matches;
-  track.classList.toggle('story-static',staticMode);
-  track.classList.toggle('story-active',!staticMode);
-  if(staticMode){
-   product.style.removeProperty('transform');intro.style.removeProperty('opacity');
-   reveal.style.removeProperty('opacity');reveal.style.removeProperty('transform');
-   reveal.inert=false;intro.inert=false;
-   return;
-  }
-  const rect=track.getBoundingClientRect();
-  const p=Math.min(1,Math.max(0,-rect.top/Math.max(1,track.offsetHeight-view.clientHeight)));
-  const mobile=window.innerWidth<=700;
+ let manualStatic=false,staticMode=false,heroVisible=true,mobile=false;
+ let layoutWidth=window.innerWidth;
+ let raf=0,lastTime=0,displayed=0,target=0,initialized=false;
+ const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;};
+ const paint=(p:number)=>{
   const frame=storyFrame(p,mobile);
   product.style.transform=`translate(calc(-50% + ${frame.productX}vw), calc(-50% + ${frame.productY}vh)) rotate(${frame.rotation}deg) scale(${frame.scale})`;
   intro.style.opacity=String(frame.intro);
@@ -57,17 +38,74 @@ if(track){
   progress.style.transform=`scaleX(${p})`;
   label.textContent=`0${frame.scene} / 04`;
  };
- const schedule=()=>{if(!raf)raf=requestAnimationFrame(render);};
- toggle.hidden=false;
+ const readTarget=()=>{
+  const rect=track.getBoundingClientRect();
+  target=Math.min(1,Math.max(0,-rect.top/Math.max(1,track.offsetHeight-view.clientHeight)));
+ };
+ const tick=(now:number)=>{
+  raf=0;
+  if(staticMode||document.hidden||!heroVisible){stop();return;}
+  displayed=dampProgress(displayed,target,now-lastTime,mobile);
+  lastTime=now;
+  const settled=Math.abs(target-displayed)<.0001;
+  if(settled)displayed=target;
+  paint(displayed);
+  if(!settled)raf=requestAnimationFrame(tick);
+  else lastTime=0;
+ };
+ const update=(snap=false)=>{
+  if(staticMode)return;
+  readTarget();
+  if(snap||!initialized||!heroVisible||document.hidden){
+   stop();displayed=target;initialized=true;paint(displayed);return;
+  }
+  if(!raf){lastTime=performance.now();raf=requestAnimationFrame(tick);}
+ };
+ const configure=()=>{
+  stop();
+  staticMode=media.matches||manualStatic;
+  mobile=window.innerWidth<=700;
+  toggle.hidden=media.matches;
+  track.classList.toggle('story-static',staticMode);
+  track.classList.toggle('story-active',!staticMode);
+  track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
+  if(staticMode){
+   product.style.removeProperty('transform');
+   intro.style.removeProperty('opacity');
+   reveal.style.removeProperty('opacity');
+   reveal.style.removeProperty('transform');
+   view.style.removeProperty('--scene-blush');
+   reveal.inert=false;intro.inert=false;initialized=false;
+  }else update(true);
+ };
+ const syncVisibility=()=>{
+  track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
+  if(document.hidden||!heroVisible)stop();
+  else update(true);
+ };
+ const visibility=new IntersectionObserver(([entry])=>{
+  const changed=heroVisible!==entry.isIntersecting;
+  heroVisible=entry.isIntersecting;
+  if(changed)syncVisibility();
+ });
+ visibility.observe(view);
+ document.addEventListener('visibilitychange',syncVisibility);
+ const showFallback=()=>{image.hidden=true;fallback.hidden=false;};
+ image.addEventListener('error',showFallback);
+ if(image.complete&&!image.naturalWidth)showFallback();
  toggle.addEventListener('click',()=>{
   manualStatic=!manualStatic;
   toggle.setAttribute('aria-pressed',String(manualStatic));
   toggle.textContent=manualStatic?'Aktifkan cerita bergerak':'Kurangi gerakan';
-  render();
+  configure();
  });
- media.addEventListener('change',render);
- window.addEventListener('scroll',schedule,{passive:true});
- window.addEventListener('resize',schedule,{passive:true});
- window.addEventListener('pageshow',render);
- render();
+ media.addEventListener('change',configure);
+ window.addEventListener('scroll',()=>update(),{passive:true});
+ window.addEventListener('resize',()=>{
+  if(window.innerWidth!==layoutWidth){layoutWidth=window.innerWidth;configure();}
+  else update();
+ },{passive:true});
+ window.addEventListener('pageshow',configure);
+ window.addEventListener('pagehide',stop);
+ configure();
 }

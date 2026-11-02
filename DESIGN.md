@@ -13,7 +13,8 @@ Dials: ENERGY 2 / RHYTHM 3 / MOTION 3.
 - The print moves from the introduction to the center, then left, keeping it recognizable while the typography passes behind it.
 - Curved translation, perspective rotation and dwell intervals adapt Driftlab's pacing without copying its WebGL, jellyfish, video, remote assets or sound.
 - Desktop uses four words across 340svh; mobile uses two across 260svh and places the introduction above the photo.
-- Outer position follows deterministic scroll mapping; a nested CSS pendulum adds gentle idle sway and vertical movement around the hook, without a JavaScript animation loop. It pauses offscreen and stops in reduced-motion/static mode.
+- Outer position follows deterministic scroll targets with a short time-based settling pass, while the nested CSS pendulum retains its original hook-level sway. The settling loop stops at rest and both motions stop in reduced-motion/static mode.
+- Quintic easing gives the word arcs zero velocity and acceleration at the center dwell; the blush and fabric fade back to paper before the collection begins, joining the sections visually.
 - The collection releases into normal document scrolling; asymmetric photo sizes give the bouquet and smaller accessories different editorial weight.
 - Category numbers are list positions, not sales statistics. All six existing category destinations remain.
 - Only the four existing photographed products appear as homepage collection pieces.

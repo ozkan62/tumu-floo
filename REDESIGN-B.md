@@ -13,7 +13,7 @@
 Four connected scenes: introductory headline and real product cutout; moving condensed typography behind the keychain; a gingham-backed brand reveal; collection title and natural release into the editorial photo collection. The hero has no white print frame or product caption.
 Desktop scroll track 340svh, mobile 260svh (minimum 1600px), with two moving words instead of four.
 CSS and small TypeScript modules only. No WebGL, GSAP, video, physics library, autoplay sound, or third-party media dependency.
-Outer motion maps directly to scroll position, supports reverse scrolling and runs requestAnimationFrame only after scroll/resize events. A nested CSS pendulum adds continuous gentle sway, vertical bob and slight perspective rotation. This idle motion pauses outside the viewport and stops in reduced-motion/static mode.
+Outer motion follows scroll targets with short frame-rate-independent damping (105ms desktop / 80ms mobile). The frame loop stops once settled; native scrolling stays untouched. Quintic word arcs ease into and out of the center dwell, while blush and gingham fade to paper before the collection. The nested CSS pendulum retains its original sway, bob and perspective settings. Both motions pause outside the viewport or stop in reduced-motion/static mode.
 A visible keyboard-operable reduced-motion control switches to a static composition. The system preference also activates static mode and hides the motion control.
 Failed image loads show a labeled fallback; no-JavaScript renders a composed static cutout hero with visible navigation.
 
