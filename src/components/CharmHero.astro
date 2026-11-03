@@ -2,9 +2,9 @@
 const charms = ['star','apple','rabbit','flower','bead','heart','star','apple','flower','rabbit'];
 const labels: Record<string,string> = {star:'bintang',apple:'apel',rabbit:'kelinci',flower:'bunga',bead:'manik',heart:'hati'};
 ---
-<section class="charm-hero" aria-labelledby="hero-title">
+<section class="charm-hero" id="charm-playground" aria-labelledby="hero-title">
  <div class="hero-stage" data-charm-stage>
-  <h1 id="hero-title">TUMU <span>& FLOO</span></h1>
+  <h2 id="hero-title">TUMU <span>& FLOO</span></h2>
   <div class="charm-layer">{charms.map((name,i)=><button class="charm" type="button" style={`--x:${8+(i%5)*19}%;--y:${i<5?50:76}%;--angle:${(i%3-1)*15}deg`} aria-label={`Lempar charm ${labels[name]} (ilustrasi)`} disabled><img src={`/images/charms/${name}.svg`} width="120" height="120" alt="" draggable="false" fetchpriority={i===0?'high':undefined}/></button>)}</div>
   <div class="hero-tools" hidden><span>Drag & lempar charm</span><button type="button" data-motion-toggle aria-pressed="false">Jeda animasi</button></div>
  </div>

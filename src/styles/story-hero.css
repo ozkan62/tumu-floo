@@ -1,0 +1,71 @@
+@font-face{font-family:Fraunces;src:url('/fonts/fraunces.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Anton;src:url('/fonts/anton.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('/fonts/dm-sans.woff2') format('woff2');font-weight:400 600;font-display:swap}
+.story-track{--paper:#FFFAF2;--blush:#F7DFE0;--powder:#A5C7E0;--cherry:#BE444B;--butter:#F9E8A7;--navy:#314465;--serif:Fraunces,Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--condensed:Anton,Impact,'Arial Narrow',sans-serif;height:100svh;position:relative;background:var(--paper);color:var(--navy);font:400 14px/1.65 var(--sans)}
+.story-track h1,.story-track h2{font-family:var(--serif);font-weight:500;letter-spacing:-.035em}
+.story-track .text-link{font-size:14px;font-weight:400;color:var(--navy);text-decoration-thickness:1px}
+.story-track a:focus-visible,.story-track button:focus-visible{outline:3px solid var(--navy);outline-offset:5px}
+.story-view{position:relative;height:100svh;overflow:hidden;isolation:isolate;--scene-blush:0;background:var(--paper)}
+.story-view:before{content:'';position:absolute;inset:0;background:var(--blush);opacity:var(--scene-blush);z-index:-2}
+.story-kicker{font:400 11px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;margin:0 0 20px}
+.story-intro{position:absolute;z-index:4;top:25%;left:7%;width:43%;max-width:670px}
+.story-intro h1{font-size:clamp(48px,6.8vw,105px);line-height:1.02;margin-bottom:30px}
+.story-intro h1 span{color:var(--cherry)}
+.story-intro>p:last-child{font-size:14px;max-width:270px}
+.floating-product{position:absolute;z-index:3;width:clamp(210px,27vw,390px);left:74%;top:52%;margin:0;padding:0;background:transparent;transform:translate(-50%,-50%) rotate(7deg);perspective:900px}
+.keychain-sway{height:min(64svh,640px);min-height:340px;transform-origin:50% 3%;transform-style:preserve-3d}
+.keychain-cutout{width:100%;height:100%;object-fit:contain;background:transparent;filter:drop-shadow(0 10px 9px #3144651a);user-select:none;-webkit-user-drag:none}
+.photo-fallback{height:100%;display:grid;place-content:center;text-align:center;background:transparent;border:1px dashed var(--navy);font:400 13px/1.5 var(--sans);color:var(--navy)}
+.story-ribbon{position:absolute;inset:0;z-index:1;perspective:900px;pointer-events:none}
+.ribbon-word{position:absolute;left:50%;top:45%;white-space:nowrap;font:400 clamp(100px,20vw,310px)/1 var(--condensed);letter-spacing:-.025em;opacity:0;transform-origin:center;backface-visibility:hidden;will-change:transform,opacity;color:var(--navy)}
+.story-reveal{position:absolute;z-index:4;left:56%;top:31%;width:34%;max-width:480px;display:none;background:transparent}
+.story-reveal h2{font-size:clamp(45px,5.2vw,80px);line-height:1.04}
+.story-reveal p:not(.story-kicker){font-size:15px;line-height:1.8;max-width:400px}
+.fabric-swatch{display:none;position:absolute;z-index:0;left:10%;top:30%;width:36%;height:56%;background:var(--powder) url('/images/gingham-960.webp') center/400px;transform:rotate(-5deg);opacity:0}
+.story-end{position:absolute;left:60%;top:33%;z-index:4;display:none;opacity:0;font:500 clamp(60px,7vw,110px)/.98 var(--serif);letter-spacing:-.06em}
+.story-end span,.story-end strong{display:block;font-weight:500}.story-end strong{color:var(--cherry)}
+.story-bottom{position:absolute;z-index:6;left:4%;right:4%;bottom:26px;display:flex;justify-content:space-between;align-items:center;gap:22px;font-size:11px}
+.story-cue{display:inline-flex;align-items:center;gap:20px;min-height:44px}.story-cue span{font-size:26px}
+.scene-progress{display:none;align-items:center;gap:18px;min-width:170px}
+.scene-progress>div{height:1px;background:#31446533;width:100px;overflow:hidden}
+.scene-progress i{display:block;width:100%;height:1px;background:var(--navy);transform:scaleX(0);transform-origin:left}
+.story-motion{font:400 11px/1.3 var(--sans);min-height:44px;padding:10px 14px;border:1px solid #31446588;background:var(--paper);border-radius:0}.story-motion:hover{background:var(--butter)}
+.story-active{height:340svh}.story-active .story-view{position:sticky;top:0}
+.story-active .floating-product{left:50%;top:52%;will-change:transform}
+.story-active .story-intro{top:22%;width:46%;left:5%}.story-active .story-intro h1{font-size:clamp(48px,6.3vw,96px)}
+.story-active .story-reveal,.story-active .fabric-swatch,.story-active .story-end{display:block;opacity:0}
+.story-active .scene-progress{display:flex}
+.story-active .keychain-sway{animation:keychain-drift 5.6s ease-in-out infinite}
+.story-offscreen .keychain-sway{animation-play-state:paused}
+.story-static .keychain-sway{animation:none;transform:none}
+.story-static .story-ribbon,.story-static .story-reveal,.story-static .fabric-swatch,.story-static .story-end,.story-static .scene-progress{display:none!important}
+.story-static .floating-product{left:74%;top:52%}.story-static .story-intro{opacity:1!important}
+@keyframes keychain-drift{0%,100%{transform:translate3d(0,5px,0) rotateZ(-4deg) rotateY(-9deg)}50%{transform:translate3d(6px,-12px,12px) rotateZ(4deg) rotateY(9deg)}}
+/* The original A stage keeps its typography while following the single page h1. */
+.hero-stage h2{position:absolute;inset:26px 0 auto;text-align:center;pointer-events:none;font-size:clamp(90px,17.7vw,260px);line-height:.88;letter-spacing:-.075em;margin:0;z-index:-1}.hero-stage h2 span{display:block}
+@media(min-width:701px) and (max-width:1050px){.story-intro h1{font-size:6.5vw}.story-active .story-reveal{left:54%;width:39%}.story-active .story-reveal h2{font-size:5.7vw}.floating-product{width:30vw}}
+@media(max-width:700px){
+ .story-track,.story-view{height:max(760px,100svh)}
+ .story-intro,.story-active .story-intro{left:20px;top:17%;width:calc(100% - 40px);text-align:center}
+ .story-kicker{font-size:9px;letter-spacing:.08em;margin-bottom:13px}
+ .story-intro h1,.story-active .story-intro h1{font-size:clamp(41px,12vw,57px);line-height:1.02;margin-bottom:17px}
+ .story-intro>p:last-child{font-size:12px;margin-inline:auto;max-width:260px}
+ .floating-product{width:clamp(180px,54vw,235px);left:50%;top:65%;transform:translate(-50%,-50%) rotate(6deg)}
+ .keychain-sway{height:clamp(310px,84vw,360px);min-height:0}
+ .story-active .keychain-sway{animation-duration:6.2s}
+ .story-bottom{left:20px;right:20px;bottom:15px;gap:8px;flex-wrap:wrap}
+ .story-cue{font-size:10px;gap:10px}.story-motion{font-size:10px;padding:7px 9px}
+ .scene-progress{position:absolute;left:0;bottom:50px;min-width:100px;gap:10px;font-size:9px}.scene-progress>div{width:60px}
+ .story-active{height:260svh;min-height:1600px}.story-active .story-view{height:100svh;min-height:620px}
+ .story-active .floating-product{left:50%;top:51%;width:clamp(175px,49vw,220px)}
+ .ribbon-word{font-size:clamp(82px,23vw,115px);top:52%;letter-spacing:-.02em}
+ .story-active .story-reveal{left:42%;top:28%;width:53%;max-width:none}
+ .story-reveal h2{font-size:clamp(30px,8vw,40px);line-height:1.06;margin-bottom:15px}
+ .story-reveal p:not(.story-kicker){font-size:12px;line-height:1.75;margin-bottom:12px}.story-reveal .text-link{font-size:12px}
+ .fabric-swatch{left:-15%;top:44%;width:55%;height:41%;background-size:240px}
+ .story-end{left:37%;top:29%;font-size:clamp(45px,13vw,65px)}
+ .story-static .floating-product{left:50%;top:65%}.story-static .story-view{height:max(760px,100svh)}
+ .hero-stage h2{font-size:17.6vw;top:34px;line-height:.94}
+}
+@media(prefers-reduced-motion:reduce){.story-track,.story-active{height:100svh}.story-view,.story-active .story-view{position:relative}.story-ribbon,.story-reveal,.fabric-swatch,.story-end,.scene-progress,.story-motion{display:none!important}.story-intro{opacity:1!important}.story-active .floating-product{left:74%;top:52%;transform:translate(-50%,-50%) rotate(7deg)!important}.keychain-sway{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce) and (max-width:700px){.story-track,.story-active,.story-view,.story-active .story-view{height:max(760px,100svh);min-height:0}.story-active .floating-product{left:50%;top:65%;transform:translate(-50%,-50%) rotate(6deg)!important}}
