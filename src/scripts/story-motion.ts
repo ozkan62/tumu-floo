@@ -1,9 +1,24 @@
 const clamp=(value:number)=>Math.min(1,Math.max(0,value));
 const smooth=(start:number,end:number,p:number)=>{const t=clamp((p-start)/(end-start));return t*t*t*(t*(t*6-15)+10);};
 
-// Time-based damping feels the same on 60 Hz and 120 Hz displays.
-export function dampProgress(current:number,target:number,elapsed:number,mobile=false){
- return target+(current-target)*Math.exp(-Math.max(0,Math.min(elapsed,64))/(mobile?80:105));
+export const storyPace={maxSpeed:.22,acceleration:.8};
+
+// A flick changes the destination, never the maximum speed of the story.
+export function advanceStory(current:number,target:number,velocity:number,elapsed:number){
+ let remaining=Math.max(0,Math.min(elapsed,64))/1000;
+ target=clamp(target);
+ while(remaining>0){
+  const dt=Math.min(remaining,1/240);
+  const distance=target-current;
+  const desired=Math.sign(distance)*Math.min(storyPace.maxSpeed,Math.abs(distance)/.36);
+  const change=Math.max(-storyPace.acceleration*dt,Math.min(storyPace.acceleration*dt,desired-velocity));
+  velocity+=change;
+  const next=current+velocity*dt;
+  if((target-current)*(target-next)<=0){current=target;velocity=0;}
+  else current=clamp(next);
+  remaining-=dt;
+ }
+ return {progress:current,velocity};
 }
 
 // Pure scroll mapping keeps every scene reversible, without time-driven drift.

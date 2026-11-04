@@ -1,4 +1,4 @@
-import {dampProgress,storyFrame} from './story-motion';
+import {advanceStory,storyFrame} from './story-motion';
 
 const track=document.querySelector<HTMLElement>('[data-scroll-story]');
 if(track){
@@ -17,7 +17,7 @@ if(track){
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
  let manualStatic=false,staticMode=false,heroVisible=true,mobile=false;
  let layoutWidth=window.innerWidth;
- let raf=0,lastTime=0,displayed=0,target=0,initialized=false;
+ let raf=0,lastTime=0,displayed=0,target=0,velocity=0,initialized=false;
  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;};
  const paint=(p:number)=>{
   const frame=storyFrame(p,mobile);
@@ -45,10 +45,11 @@ if(track){
  const tick=(now:number)=>{
   raf=0;
   if(staticMode||document.hidden||!heroVisible){stop();return;}
-  displayed=dampProgress(displayed,target,now-lastTime,mobile);
+  const next=advanceStory(displayed,target,velocity,now-lastTime);
+  displayed=next.progress;velocity=next.velocity;
   lastTime=now;
   const settled=Math.abs(target-displayed)<.0001;
-  if(settled)displayed=target;
+  if(settled){displayed=target;velocity=0;}
   paint(displayed);
   if(!settled)raf=requestAnimationFrame(tick);
   else lastTime=0;
@@ -56,9 +57,10 @@ if(track){
  const update=(snap=false)=>{
   if(staticMode)return;
   readTarget();
-  if(snap||!initialized||!heroVisible||document.hidden){
-   stop();displayed=target;initialized=true;paint(displayed);return;
+  if(snap||!initialized){
+   stop();displayed=target;velocity=0;initialized=true;paint(displayed);return;
   }
+  if(!heroVisible||document.hidden){stop();return;}
   if(!raf){lastTime=performance.now();raf=requestAnimationFrame(tick);}
  };
  const configure=()=>{
@@ -81,7 +83,7 @@ if(track){
  const syncVisibility=()=>{
   track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
   if(document.hidden||!heroVisible)stop();
-  else update(true);
+  else update();
  };
  const visibility=new IntersectionObserver(([entry])=>{
   const changed=heroVisible!==entry.isIntersecting;
