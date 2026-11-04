@@ -51,7 +51,7 @@ if(track){
  };
  const readTarget=()=>{
   const rect=track.getBoundingClientRect();
-  target=Math.min(1,Math.max(0,-rect.top/Math.max(1,track.offsetHeight-view.clientHeight)));
+  target=gate.held?1:Math.min(1,Math.max(0,-rect.top/Math.max(1,track.offsetHeight-view.clientHeight)));
  };
  const tick=(now:number)=>{
   raf=0;

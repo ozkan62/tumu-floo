@@ -55,6 +55,8 @@ assert.equal(gate.constrain(9000,2400),2400,'A fling past the hero must stop at 
 assert(gate.held);
 assert.equal(gate.constrain(2400,2400),2400);
 assert(gate.held,'The corrective scroll event must keep the gate held');
+gate.constrain(2399.35,2400);
+assert(gate.held,'Subpixel rounding at the boundary must keep the completion target active');
 gate.finish(.999);
 assert.equal(gate.constrain(10000,2400),2400,'Partial progress cannot unlock the next hero');
 assert.equal(gate.constrain(1900,2400),1900,'Reverse scroll remains available');
