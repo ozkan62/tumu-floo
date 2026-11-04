@@ -1,4 +1,4 @@
-import {advanceStory,storyFrame} from './story-motion';
+import {advanceStory,storyFrame,StoryExitGate} from './story-motion';
 
 const track=document.querySelector<HTMLElement>('[data-scroll-story]');
 if(track){
@@ -15,10 +15,21 @@ if(track){
  const label=track.querySelector<HTMLElement>('[data-scene-label]')!;
  const toggle=track.querySelector<HTMLButtonElement>('.story-motion')!;
  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const gate=new StoryExitGate();
+ const cue=track.querySelector<HTMLAnchorElement>('.story-cue')!;
+ const nextSection=document.querySelector<HTMLElement>('#charm-playground');
+ const initialAnchor=document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+ const directLinkBelowStory=!!initialAnchor&&!track.contains(initialAnchor)&&initialAnchor!==document.querySelector('#main');
+ let continueAfterStory=false,touchY=0;
  let manualStatic=false,staticMode=false,heroVisible=true,mobile=false;
  let layoutWidth=window.innerWidth;
  let raf=0,lastTime=0,displayed=0,target=0,velocity=0,initialized=false;
  const stop=()=>{if(raf)cancelAnimationFrame(raf);raf=0;lastTime=0;};
+ const boundary=()=>window.scrollY+track.getBoundingClientRect().top+Math.max(0,track.offsetHeight-view.clientHeight);
+ const syncGate=()=>{
+  track.classList.toggle('story-held',gate.held);
+  document.documentElement.classList.toggle('story-exit-held',gate.held);
+ };
  const paint=(p:number)=>{
   const frame=storyFrame(p,mobile);
   product.style.transform=`translate(calc(-50% + ${frame.productX}vw), calc(-50% + ${frame.productY}vh)) rotate(${frame.rotation}deg) scale(${frame.scale})`;
@@ -51,6 +62,12 @@ if(track){
   const settled=Math.abs(target-displayed)<.0001;
   if(settled){displayed=target;velocity=0;}
   paint(displayed);
+  gate.finish(displayed);
+  syncGate();
+  if(gate.completed&&continueAfterStory){
+   continueAfterStory=false;
+   nextSection?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
   if(!settled)raf=requestAnimationFrame(tick);
   else lastTime=0;
  };
@@ -71,6 +88,8 @@ if(track){
   track.classList.toggle('story-static',staticMode);
   track.classList.toggle('story-active',!staticMode);
   track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
+  gate.configure(window.scrollY,boundary(),!staticMode&&!directLinkBelowStory);
+  syncGate();
   if(staticMode){
    product.style.removeProperty('transform');
    intro.style.removeProperty('opacity');
@@ -78,7 +97,7 @@ if(track){
    reveal.style.removeProperty('transform');
    view.style.removeProperty('--scene-blush');
    reveal.inert=false;intro.inert=false;initialized=false;
-  }else update(true);
+  }else update();
  };
  const syncVisibility=()=>{
   track.classList.toggle('story-offscreen',document.hidden||!heroVisible);
@@ -102,12 +121,55 @@ if(track){
   configure();
  });
  media.addEventListener('change',configure);
- window.addEventListener('scroll',()=>update(),{passive:true});
+ const onScroll=()=>{
+  if(!staticMode){
+   const end=boundary();
+   const constrained=gate.constrain(window.scrollY,end);
+   syncGate();
+   if(constrained!==window.scrollY){
+    window.scrollTo({top:constrained,behavior:'instant'});
+    // A large fling may temporarily report the sticky view as offscreen.
+    heroVisible=true;
+    track.classList.remove('story-offscreen');
+   }
+  }
+  update();
+ };
+ window.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('wheel',(event)=>{
+  if(gate.held&&event.deltaY>0&&!event.ctrlKey)event.preventDefault();
+ },{passive:false});
+ window.addEventListener('touchstart',(event)=>{touchY=event.touches[0]?.clientY??0;},{passive:true});
+ window.addEventListener('touchmove',(event)=>{
+  const y=event.touches[0]?.clientY??touchY;
+  if(gate.held&&event.touches.length===1&&y<touchY)event.preventDefault();
+  touchY=y;
+ },{passive:false});
+ document.addEventListener('keydown',(event)=>{
+  if(!gate.held)return;
+  if(event.key==='Escape'){
+   manualStatic=true;
+   toggle.setAttribute('aria-pressed','true');
+   toggle.textContent='Aktifkan cerita bergerak';
+   configure();
+  }else if(['ArrowDown','PageDown','End',' '].includes(event.key)
+   &&!event.shiftKey&&event.target instanceof Element
+   &&!event.target.closest('a,button,input,textarea,select,[contenteditable]'))event.preventDefault();
+ });
+ cue.addEventListener('click',(event)=>{
+  if(staticMode||gate.completed)return;
+  event.preventDefault();
+  continueAfterStory=true;
+  const end=boundary();
+  window.scrollTo({top:end,behavior:'instant'});
+  gate.held=true;syncGate();
+  heroVisible=true;update();
+ });
  window.addEventListener('resize',()=>{
   if(window.innerWidth!==layoutWidth){layoutWidth=window.innerWidth;configure();}
-  else update();
+  else onScroll();
  },{passive:true});
  window.addEventListener('pageshow',configure);
- window.addEventListener('pagehide',stop);
+ window.addEventListener('pagehide',()=>{stop();document.documentElement.classList.remove('story-exit-held');});
  configure();
 }

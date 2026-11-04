@@ -3,6 +3,24 @@ const smooth=(start:number,end:number,p:number)=>{const t=clamp((p-start)/(end-s
 
 export const storyPace={maxSpeed:.22,acceleration:.8};
 
+export class StoryExitGate{
+ enabled=false;
+ completed=false;
+ held=false;
+ configure(scrollY:number,boundary:number,enabled:boolean){
+  // Restored pages and direct links below the hero must remain reachable.
+  this.enabled=enabled&&(this.enabled||scrollY<=boundary+1);
+  this.held=false;
+ }
+ constrain(scrollY:number,boundary:number){
+  this.held=this.enabled&&!this.completed&&(scrollY>boundary||(this.held&&scrollY>=boundary-1));
+  return this.held?boundary:scrollY;
+ }
+ finish(progress:number){
+  if(progress>=1){this.completed=true;this.held=false;}
+ }
+}
+
 // A flick changes the destination, never the maximum speed of the story.
 export function advanceStory(current:number,target:number,velocity:number,elapsed:number){
  let remaining=Math.max(0,Math.min(elapsed,64))/1000;

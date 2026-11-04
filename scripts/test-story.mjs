@@ -5,7 +5,7 @@ const require=createRequire(import.meta.url);
 const {transformSync}=require('esbuild');
 const source=await fs.readFile(new URL('../src/scripts/story-motion.ts',import.meta.url),'utf8');
 const code=transformSync(source,{loader:'ts',format:'esm'}).code;
-const {storyFrame,advanceStory,storyPace}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {storyFrame,advanceStory,storyPace,StoryExitGate}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 for(const mobile of [false,true]){
  let previous=storyFrame(0,mobile);
  for(let step=0;step<=1000;step++){
@@ -49,6 +49,24 @@ const runPace=(hz)=>{let s={progress:0,velocity:0};for(let i=0;i<hz*2;i++)s=adva
 assert(Math.abs(runPace(30)-runPace(120))<.002,'Pacing must match across refresh rates');
 const stalled=advanceStory(0,1,0,5000);
 assert(stalled.progress<.01,'Returning from a stalled frame must not teleport the story');
+const gate=new StoryExitGate();
+gate.configure(0,2400,true);
+assert.equal(gate.constrain(9000,2400),2400,'A fling past the hero must stop at the story boundary');
+assert(gate.held);
+assert.equal(gate.constrain(2400,2400),2400);
+assert(gate.held,'The corrective scroll event must keep the gate held');
+gate.finish(.999);
+assert.equal(gate.constrain(10000,2400),2400,'Partial progress cannot unlock the next hero');
+assert.equal(gate.constrain(1900,2400),1900,'Reverse scroll remains available');
+assert(!gate.held);
+gate.finish(1);
+assert.equal(gate.constrain(9000,2400),9000,'A finished story releases native scrolling');
+const staticGate=new StoryExitGate();
+staticGate.configure(0,2400,false);
+assert.equal(staticGate.constrain(9000,2400),9000,'Reduced motion cannot trap the page');
+const restoredGate=new StoryExitGate();
+restoredGate.configure(4000,2400,true);
+assert.equal(restoredGate.constrain(4100,2400),4100,'Restored pages below the hero must not jump backwards');
 const lum=h=>{const c=h.match(/[a-f\d]{2}/gi).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;};
 const contrast=(a,b)=>(Math.max(lum(a),lum(b))+.05)/(Math.min(lum(a),lum(b))+.05);
 for(const [fg,bg] of [['#314465','#FFFAF2'],['#314465','#F7DFE0'],['#314465','#A5C7E0'],['#314465','#F9E8A7'],['#FFFAF2','#BE444B']]){
