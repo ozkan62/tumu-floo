@@ -91,6 +91,7 @@ if(track){
   gate.configure(window.scrollY,boundary(),!staticMode&&!directLinkBelowStory);
   syncGate();
   if(staticMode){
+   continueAfterStory=false;
    product.style.removeProperty('transform');
    intro.style.removeProperty('opacity');
    reveal.style.removeProperty('opacity');
@@ -166,7 +167,7 @@ if(track){
   heroVisible=true;update();
  });
  window.addEventListener('resize',()=>{
-  if(window.innerWidth!==layoutWidth){layoutWidth=window.innerWidth;configure();}
+  if(window.innerWidth!==layoutWidth){layoutWidth=window.innerWidth;configure();onScroll();}
   else onScroll();
  },{passive:true});
  window.addEventListener('pageshow',configure);
