@@ -1,4 +1,4 @@
-# Tumu & Floo
+# Arkamaya
 
 Indonesian handmade accessories showcase built with Astro and TypeScript. Static pages, local content, no database, customer accounts, payments or ordering flow.
 
