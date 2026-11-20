@@ -1,4 +1,4 @@
-# Tumu & Floo / Pop cobalt experiment
+# Arkamaya / Pop cobalt experiment
 Branch: redesign-hero. Production baseline: main at 210619ec721d3e6fad0c3117653c483f041cbf89.
 Reading this as: a handmade accessories storefront for young mobile visitors, with a bold sticker-shop visual language.
 Dials: ENERGY 3 / RHYTHM 3 / MOTION 3.

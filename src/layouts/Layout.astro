@@ -2,15 +2,15 @@
 import '../styles/global.css';
 import Instagram from '../components/Instagram.astro';
 interface Props { title: string; description?: string; }
-const {title, description = 'Kenali Tumu & Floo, aksesori handmade lucu dan kekinian. Lihat kategori koleksi dan catatan dari dunia handmade.'} = Astro.props;
+const {title, description = 'Kenali Arkamaya, aksesori handmade lucu dan kekinian. Lihat kategori koleksi dan catatan dari dunia handmade.'} = Astro.props;
 const path = Astro.url.pathname;
 const links = [['/','Beranda'],['/katalog/','Koleksi'],['/journal/','Journal'],['/tentang/','Tentang kami']];
 ---
-<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="preload" href="/fonts/bricolage-latin-800.woff2" as="font" type="font/woff2" crossorigin/><meta name="theme-color" content="#2B3BFF"/><meta property="og:title" content={`${title} | Tumu & Floo`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><title>{title} | Tumu & Floo</title></head><body>
+<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><link rel="preload" href="/fonts/bricolage-latin-800.woff2" as="font" type="font/woff2" crossorigin/><meta name="theme-color" content="#2B3BFF"/><meta property="og:title" content={`${title} | Arkamaya`}/><meta property="og:description" content={description}/><meta property="og:type" content="website"/><title>{title} | Arkamaya</title></head><body>
 <a class="skip" href="#main">Langsung ke isi</a>
-<header class="header"><a class="brand-lockup" href="/" aria-label="Tumu & Floo, beranda"><img src="/images/logo-tumu-floo.svg" width="52" height="52" alt=""/><span class="wordmark">tumu <span>&</span> floo</span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Navigasi utama">{links.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}<Instagram/></nav></header>
+<header class="header"><a class="brand-lockup" href="/" aria-label="Arkamaya, beranda"><img src="/images/logo-tumu-floo.svg" width="52" height="52" alt=""/><span class="wordmark">Arka<span>maya</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">+</span></button><nav id="navigation" aria-label="Navigasi utama">{links.map(([href,label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}<Instagram/></nav></header>
 <main id="main"><slot/></main>
-<footer><a class="wordmark" href="/">tumu <span>&</span> floo</a><div class="footer-links"><a href="/katalog/">Koleksi</a><a href="/journal/">Journal</a><a href="/tentang/">Tentang kami</a><a href="/#lokasi">Lokasi</a><Instagram/></div><p class="footer-note">© {new Date().getFullYear()} Tumu & Floo</p></footer>
+<footer><a class="wordmark" href="/">Arka<span>maya</span></a><div class="footer-links"><a href="/katalog/">Koleksi</a><a href="/journal/">Journal</a><a href="/tentang/">Tentang kami</a><a href="/#lokasi">Lokasi</a><Instagram/></div><p class="footer-note">© {new Date().getFullYear()} Arkamaya</p></footer>
 <script>
 const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
 const nav = document.querySelector<HTMLElement>('#navigation');
